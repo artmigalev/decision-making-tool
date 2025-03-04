@@ -1,1 +1,1 @@
-const app: string = 'Hello'
+const app: string = "Hello";

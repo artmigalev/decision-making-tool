@@ -1,13 +1,25 @@
-import { resolve as _resolve, join } from "path";
+import { resolve as _resolve, join,dirname } from "path";
+import { fileURLToPath } from "url";
 import HtmlWebpackPlugin from "html-webpack-plugin";
 import MiniCssExtractPlugin from "mini-css-extract-plugin";
 import { CleanWebpackPlugin } from "clean-webpack-plugin";
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 export default {
+  entry: "./src/index.ts", // Точка входа
+
   mode: "development", // Режим разработки
   devtool: "inline-source-map", // Сборка с отладочными сообщениями
   resolve: {
     extensions: [".ts", ".js"], // Поддержка TypeScript и JavaScript
+    alias:{
+      
+    }
+  },
+  output: {
+    filename: "bundle.js",
+    path: _resolve(__dirname, "dist"),
   },
   module: {
     rules: [

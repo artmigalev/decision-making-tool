@@ -1,7 +1,7 @@
 type Nodes = { [value: string]: string };
 export class Component {
   private node: null | HTMLElement = null;
-  private childNodes: Component[] = [];
+  private childNodes: Array<Component> = [];
   constructor(
     { tag = "div", className = "" }: Nodes,
     ...childNodes: Component[]

@@ -4,7 +4,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "start": "webpack serve --open",
+    "start": "webpack serve",
     "build": "webpack --mode production",
     "stylelint": "stylelint \"**/*.{css,scss}\"",
     "stylelint:fix": "stylelint \"**/*.{css,scss}\" --fix",
@@ -47,6 +47,12 @@
     "webpack-dev-server": "^5.2.0"
   },
   "dependencies": {
+    "@npmcli/fs": "^4.0.0",
+    "are-we-there-yet": "^4.0.2",
+    "gauge": "^5.0.2",
+    "glob": "^11.0.1",
+    "npmlog": "^7.0.1",
+    "rimraf": "^6.0.1",
     "typescript-eslint": "^8.26.0"
   },
   "lint-staged": {

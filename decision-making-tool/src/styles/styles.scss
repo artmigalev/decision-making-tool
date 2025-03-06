@@ -1,23 +1,24 @@
-html{
+html {
   font-family: Roboto, sans-serif;
   font-size: 10px;
 }
 
-*{
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-body{
+body {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
+  margin: 0 auto;
+  height: 100vh;
   width: 100%;
   min-width: 640px;
   max-width: 1280px;
 
-  background-color: #008C8C;
+  background-color: #008c8c;
 }

@@ -1,13 +1,11 @@
-
 import { Header } from "./header/header";
 import { Main } from "./main/main";
 
 export class App {
-
   constructor() {
-    this.renderView()
+    this.renderView();
   }
-  renderView(){
+  renderView() {
     const header = new Header();
     const main = new Main();
     console.log(main);

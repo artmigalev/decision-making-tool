@@ -1,11 +1,11 @@
 .header {
   width: 100%;
   max-width: 76.8rem;
+  padding: 1.6em;
 }
 
 .title {
   width: 100%;
-
   font-family: Roboto, serif;
   font-size: 2em;
   color: #fff;

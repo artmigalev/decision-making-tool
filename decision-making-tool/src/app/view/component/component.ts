@@ -1,5 +1,5 @@
 type Nodes = { [value: string]: string };
-export class Component {
+export  class Component {
   private node: null | HTMLElement = null;
   private childNodes: Array<Component> = [];
   constructor(
@@ -72,5 +72,20 @@ export class Component {
   }
   remove() {
     this.removeChildren();
+  }
+  addListener(event:string, listener:()=>void, options = false) {
+    if(this.node === null) {
+      throw new Error("Node is null");
+    }else{
+
+      this.node.addEventListener(event, listener, options);
+    }
+  }
+  removeListener(event:string, listener:()=>void, options = false) {
+    if (this.node === null) {
+      throw new Error("Node is null");
+    } else {
+      this.node.removeEventListener(event, listener, options);
+    }
   }
 }

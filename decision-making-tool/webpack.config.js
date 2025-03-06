@@ -36,9 +36,16 @@ export default {
       {
         test: /\.(scss|css)$/,
         use: [
-          MiniCssExtractPlugin.loader, // Извлечение CSS в отдельные файлы
-          "css-loader", // Загрузка CSS
-          "sass-loader", // Компиляция SCSS в CSS
+          MiniCssExtractPlugin.loader,
+          {
+            loader: "css-loader",
+            options: {
+              modules: {
+                localIdentName: "[name]__[local]__[hash:base64:5]", // Настройка генерации имен классов
+              },
+            },
+          },
+          "sass-loader", // Загрузка CSS
         ],
       },
     ],

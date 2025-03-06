@@ -8,18 +8,27 @@ export class Input extends Component {
     this.input = this.createInput();
   }
   createInput(): Component {
-    const [input, label] = [
+    const [input, inputWeight, label] = [
       new Component({ tag: "input" }),
+      new Component({ tag: "input", className: InputStyles["input-weight"] }),
       new Component({ tag: "label" }),
     ];
     input.setAttributes("type", "text");
     input.setAttributes("autocomplete", "off");
-    input.setAttributes("required",'');
-    label.setAttributes("for", 'name');
-    label.setText("Name");
-    this.append(input);
-    this.append(label);
+    input.setAttributes("required", "");
+    input.setAttributes("placeholder", "Title");
 
+    inputWeight.setAttributes("type", "number");
+    inputWeight.setAttributes("autocomplete", "off");
+    inputWeight.setAttributes("required", "");
+    inputWeight.setAttributes("placeholder", "Weight");
+
+    label.setAttributes("for", "name");
+    label.setText("Number");
+
+    this.append(label);
+    this.append(input);
+    this.append(inputWeight);
     return this.input;
   }
 }

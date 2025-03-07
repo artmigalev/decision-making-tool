@@ -11,7 +11,7 @@ export class Option extends Component {
   }
   createOption(): Component {
     const input = new Input();
-    const button =new Button(BTN_TEXT.DELETE as string, this);
+    const button = new Button(BTN_TEXT.DELETE as string, this);
     this.append(input);
     this.append(button);
     return this.option;

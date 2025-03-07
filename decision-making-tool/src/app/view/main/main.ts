@@ -39,15 +39,16 @@ export class Main extends Component {
         const btn = new Button(BTN_TEXT[key] as string, this);
         this.append(btn);
       } else if (key === "SAVE_LOADS") {
-
-        Object.keys(BTN_TEXT.SAVE_LOADS as { [key: string]: string }).forEach((str: string) => {
-          console.log(str);
-         const btn = new Button(
-           (BTN_TEXT.SAVE_LOADS as { [key: string]: string })[str],
-           this,
-         );
-          containerButtons.append(btn);
-        })
+        Object.keys(BTN_TEXT.SAVE_LOADS as { [key: string]: string }).forEach(
+          (str: string) => {
+            console.log(str);
+            const btn = new Button(
+              (BTN_TEXT.SAVE_LOADS as { [key: string]: string })[str],
+              this,
+            );
+            containerButtons.append(btn);
+          },
+        );
       }
     });
     this.append(containerButtons);

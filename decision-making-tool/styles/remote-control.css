@@ -1,0 +1,17 @@
+.remote-control {
+  position: relative;
+
+  width: 250px;
+  height: 120px;
+  padding: 10px;
+  border-radius: 10px;
+
+  background: #191414;
+}
+
+.remote-control .remote-control__header {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  justify-content: space-between;
+}

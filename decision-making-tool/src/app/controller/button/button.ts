@@ -1,5 +1,7 @@
 import { Component } from "@view/component/component";
 import * as ButtonStyles from "./button.module.scss";
+import { Option } from "@view/main/option/option";
+import RemoteControl from "@controller/remote-control/remote-control";
 type btnText = { [key: string]: string | { [key: string]: string } };
 export const BTN_TEXT: btnText = {
   DELETE: "DELETE",
@@ -23,12 +25,51 @@ export default class Button extends Component {
     span.setText(text);
     this.append(span);
     const option = parent;
-    text === BTN_TEXT.DELETE ? this.onClickDestroy(option) : this.onClick();
+    this.switchText(text, option);
   }
-  onClickDestroy(option: Component) {
+  onClickDestroy(parent: Component) {
     this.addListener("click", () => {
-      option.destroy();
+      parent.destroy();
+    });
+  }
+
+  addingOption(parent: Component) {
+    this.addListener("click", () => {
+      return parent.getChild()[0].append(new Option());
     });
   }
   onClick() {}
+
+  switchText(text: string, parent: Component) {
+    switch (text) {
+      case BTN_TEXT.DELETE:
+        this.onClickDestroy(parent);
+        break;
+      case BTN_TEXT.ADD_OPTION:
+        this.addingOption(parent);
+        break;
+      case BTN_TEXT.PASTE_LIST:
+        this.onClickDestroy(parent);
+        break;
+      case BTN_TEXT.CLEAR_LIST:
+        this.addListener('click', ()=>{
+          parent.getChild()[0].removeChildren()
+        })
+        break;
+      case BTN_TEXT.SAVE:
+        // this.onClickDestroy(parent);
+        break;
+      case BTN_TEXT.LOAD:
+        // this.onClickDestroy(parent);
+        break;
+      case BTN_TEXT.START:
+        this.addListener('click',()=>{
+          parent.removeChildren()
+          parent.append(new RemoteControl())
+        })
+        break;
+      default:
+        break;
+    }
+  }
 }

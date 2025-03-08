@@ -31,4 +31,5 @@ export class Input extends Component {
     this.append(inputWeight);
     return this.input;
   }
+  
 }

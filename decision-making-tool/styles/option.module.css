@@ -3,12 +3,11 @@
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-
+  gap: 1rem;
   width: 100%;
   padding: 2px;
   padding: 1rem;
   border-radius: 8px;
-
-  background-color: rgb(5 6 45);
-  box-shadow: 0 4px 30px rgb(0 0 0 / 50%);
+  background-color: rgb(5, 6, 45);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
 }

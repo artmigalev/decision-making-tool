@@ -22,6 +22,10 @@
   transition: all 0.3s;
 }
 
+.btn-delete {
+  width: 20%;
+}
+
 .button:active,
 .button:hover {
   outline: 0;
@@ -30,7 +34,7 @@
 .btn-text {
   width: 100%;
   height: 100%;
-  padding: 16px 24px;
+  padding: 1.6em 2.4em;
   border-radius: 6px;
   background-color: rgb(5, 6, 45);
   transition: 300ms;

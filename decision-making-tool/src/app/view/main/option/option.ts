@@ -9,7 +9,7 @@ export class Option extends Component {
     super({ tag: "div", className: OptionStyles.option });
     const count = parent.getChild().length === 0 ? ++parent.getChild().length : parent.getChild().length
     this.option = this.createOption(count.toString());
-    
+
   }
   createOption(labelText:string): Component {
     const input = new Input(labelText);

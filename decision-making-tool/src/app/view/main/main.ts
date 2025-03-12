@@ -14,7 +14,7 @@ export class Main extends Component {
       className: MainStyles["container-option"],
     });
 
-    const option = new Option();
+    const option = new Option(containerOption);
     containerOption.append(option);
     this.append(containerOption);
 
@@ -41,7 +41,6 @@ export class Main extends Component {
       } else if (key === "SAVE_LOADS") {
         Object.keys(BTN_TEXT.SAVE_LOADS as { [key: string]: string }).forEach(
           (str: string) => {
-            console.log(str);
             const btn = new Button(
               (BTN_TEXT.SAVE_LOADS as { [key: string]: string })[str],
               this,

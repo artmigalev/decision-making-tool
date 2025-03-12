@@ -1,7 +1,7 @@
 import { Component } from "@view/component/component";
 import * as ButtonStyles from "./button.module.scss";
 import { Option } from "@view/main/option/option";
-import RemoteControl from "@controller/remote-control/remote-control";
+// import RemoteControl from "@controller/remote-control/remote-control";
 type btnText = { [key: string]: string | { [key: string]: string } };
 export const BTN_TEXT: btnText = {
   DELETE: "DELETE",
@@ -22,6 +22,7 @@ export default class Button extends Component {
       tag: "span",
       className: ButtonStyles["btn-text"],
     });
+    text.toLocaleLowerCase()  === 'delete'? this.toggleClass(ButtonStyles['btn-delete']): false
     span.setText(text);
     this.append(span);
     const option = parent;
@@ -35,7 +36,10 @@ export default class Button extends Component {
 
   addingOption(parent: Component) {
     this.addListener("click", () => {
-      return parent.getChild()[0].append(new Option());
+      const parentNode= parent.getChild()[0];
+      parent.getChild()[0].append(new Option(parentNode));
+
+      return
     });
   }
   onClick() {}
@@ -49,7 +53,7 @@ export default class Button extends Component {
         this.addingOption(parent);
         break;
       case BTN_TEXT.PASTE_LIST:
-        this.onClickDestroy(parent);
+        // this.onClickDestroy(parent);
         break;
       case BTN_TEXT.CLEAR_LIST:
         this.addListener('click', ()=>{
@@ -64,8 +68,13 @@ export default class Button extends Component {
         break;
       case BTN_TEXT.START:
         this.addListener('click',()=>{
-          parent.removeChildren()
-          parent.append(new RemoteControl())
+          const optionContainer = parent.getChild()[0].getChild()
+          const optionsArray = optionContainer.filter(opt => opt instanceof Option)
+          optionsArray.length < 2
+            ? alert("ДОбавь options") //to do!!!!! заменить на  popup
+            : parent.removeChildren();
+
+          // parent.append(new RemoteControl())
         })
         break;
       default:

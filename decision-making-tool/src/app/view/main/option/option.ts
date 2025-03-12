@@ -5,12 +5,14 @@ import Button, { BTN_TEXT } from "@controller/button/button";
 
 export class Option extends Component {
   option: Component;
-  constructor() {
+  constructor(parent:Component) {
     super({ tag: "div", className: OptionStyles.option });
-    this.option = this.createOption();
+    const count = parent.getChild().length === 0 ? ++parent.getChild().length : parent.getChild().length
+    this.option = this.createOption(count.toString());
+    
   }
-  createOption(): Component {
-    const input = new Input();
+  createOption(labelText:string): Component {
+    const input = new Input(labelText);
     const button = new Button(BTN_TEXT.DELETE as string, this);
     this.append(input);
     this.append(button);

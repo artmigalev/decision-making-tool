@@ -26,7 +26,7 @@
 .input-weight {
   --moz-appearance: textfield;
   --webkit-appearance: none;
-  max-width: 8rem;
+  max-width: 20%;
   padding: 0.8em;
   border: 2px solid #7741f7;
   border-radius: 20px;
@@ -38,6 +38,8 @@
 
 .input-group label {
   pointer-events: none;
+  display: flex;
+  align-items: center;
   box-sizing: border-box;
   width: max-content;
   height: 100%;

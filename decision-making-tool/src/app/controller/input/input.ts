@@ -2,12 +2,14 @@ import { Component } from "@view/component/component";
 import * as InputStyles from "./input.module.scss";
 
 export class Input extends Component {
-  input: Component;
-  constructor() {
+  constructor(text:string) {
     super({ tag: "div", className: InputStyles["input-group"] });
-    this.input = this.createInput();
+
+    this.createInput(text);
+
+    console.log();
   }
-  createInput(): Component {
+  createInput(text:string): Component {
     const [input, inputWeight, label] = [
       new Component({ tag: "input" }),
       new Component({ tag: "input", className: InputStyles["input-weight"] }),
@@ -24,12 +26,12 @@ export class Input extends Component {
     inputWeight.setAttributes("placeholder", "Weight");
 
     label.setAttributes("for", "name");
-    label.setText("Number");
+    label.setText(text);
 
     this.append(label);
     this.append(input);
     this.append(inputWeight);
-    return this.input;
+    return this;
   }
-  
+
 }

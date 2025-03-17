@@ -8,28 +8,21 @@ import DecisionTools from "./pages/decision/DecisionTools";
 export class App {
   header;
   main: Component;
+  router:Router;
   constructor() {
     this.header = new Header();
     const routes = this.routesCreated();
-    const router = new Router();
-    this.main = router.navigate(routes[0]);
+    this.router = new Router(routes);
+    this.main = new Main(this.router.navigate(routes[1]));
 
     document.body.append(this.header.getNode()(), this.main.getNode()());
   }
 
   routesCreated() {
     return [
-      {
-        name: "/home",
-        callback: this.renderPage(new Home()),
-      },
-      {
-        name: "/decision-tool",
-        callback: this.renderPage(new DecisionTools()),
-      },
+      { name: "/home", callback: () => new Home() },
+      { name: "/decision-tool", callback: () => new DecisionTools(this.router) },
     ];
   }
-  renderPage(page: Component) {
-    return new Main(page);
-  }
+
 }

@@ -26,9 +26,11 @@
 
   transition: all 0.3s;
 }
+
 .btn-delete{
   width: 20%;
 }
+
 .button:active,
 .button:hover {
   outline: 0;
@@ -52,3 +54,33 @@
 .button:active {
   transform: scale(0.9);
 }
+
+.btn-control{
+      cursor: pointer;
+
+       display: grid;
+      place-items: center;
+
+      padding: 1.4em;
+      border: 1px solid rgb(0 0 0 / 0%);
+      border-radius: 10px;
+
+      background: #e3edf7;
+
+      transition:  .5s;
+
+      // box-shadow: 6px 6px 10px -1px rgb(0 0 0 / 15%),
+      //       -6px -6px 10px -1px rgb(255 255 255 / 70%);
+
+      &:hover{
+        border: 1px solid rgb(0 0 0 / 10%);
+        box-shadow: inset 4px 4px 6px -1px rgb(0 0 0 / 20%),
+          inset -4px -4px 6px -1px rgb(255 255 255 / 70%),
+          -0.5px -0.5px 0 rgb(255 255 255 / 100%),
+          0.5px 0.5px 0 rgb(0 0 0 / 15%),
+          0 12px 10px -10px rgb(0 0 0 / 5%);
+
+        // transform: translateY(0.5em);
+      }
+    }
+

@@ -1,27 +1,41 @@
-// import Button from "@controller/button/button";
-// import { Input } from "@controller/input/input";
-// import { Component } from "@view/component/component";
-// import * as RemoteControlStyles from "./remote-control.module.scss";
+import { Component } from "@view/component/component";
+import * as RemoteControlStyles from "./remote-control.module.scss";
+import Button from "@controller/button/button";
+import Router from "@router/router";
+import { Input } from "@controller/input/input";
 
-// export default class RemoteControl extends Component {
-//   constructor() {
-//     super({ tag: "div", className: RemoteControlStyles["remote-control"] });
-//     this.createdView();
-//   }
-//   createdView() {
-//     const remoteHeader = new Component({
-//       tag: "div",
-//       className: RemoteControlStyles["remote-control__header"],
-//     });
+export default class RemoteControl extends Component {
+  router;
+  constructor(router: Router) {
+    super({ tag: "div", className: RemoteControlStyles["card"] });
+    this.router = router;
+    this.createdView();
+  }
+  createdView() {
+    const btnsContainer = new Component({
+      className: RemoteControlStyles["btns-container"],
+    });
+    const btnBack = new Button(this.getBtnsPath()[0], this, this.router);
+    const btnVolume = new Button(this.getBtnsPath()[1],this,this.router)
 
-//     const durationBtn = new Input();
-//     durationBtn.getChild()[1].destroy();
-//     durationBtn.getChild()[1].setAttributes("placeholder", "sec");
-//     const backBtn = new Button("", this);
-//     const muteBtn = new Button("", this);
-//     remoteHeader.appendChildren([durationBtn, backBtn, muteBtn]);
-//     const startBtn = new Button("", this);
-//     this.append(remoteHeader);
-//     this.append(startBtn);
-//   }
-// }
+    const container= new Component({className:RemoteControlStyles.container})
+    const btnWeight = new Button(this.getBtnsPath()[2], this, this.router);
+    const inputWeight =new Input(this)
+
+
+    container.appendChildren([btnWeight,inputWeight])
+
+
+    btnsContainer.appendChildren([btnBack,btnVolume,container]);
+
+    this.append(btnsContainer);
+  }
+  getBtnsPath() {
+    return [
+      "/assets/svg/hand-point-left-solid.svg",
+      "/assets/svg/volume-high-solid.svg",
+      "/assets/svg/hourglass-regular.svg",
+      "/src/assets/svg/play-solid.svg",
+    ];
+  }
+}

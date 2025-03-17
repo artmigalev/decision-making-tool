@@ -29,7 +29,7 @@ export default class Home extends Component {
     });
     Object.keys(BTN_TEXT).forEach((key: string) => {
       if (key !== "SAVE_LOADS" && key !== "DELETE") {
-        const btn = new Button(BTN_TEXT[key] as string, this);
+        const btn = new Button(BTN_TEXT[key] as string, this,);
         this.append(btn);
       } else if (key === "SAVE_LOADS") {
         Object.keys(BTN_TEXT.SAVE_LOADS as { [key: string]: string }).forEach(

@@ -1,4 +1,4 @@
-import { Input } from "@controller/input/input";
+// import { Input } from "@controller/input/input";
 import { Component } from "@view/component/component";
 import * as OptionStyles from "./option.module.scss";
 import Button, { BTN_TEXT } from "@controller/button/button";
@@ -12,9 +12,10 @@ export class Option extends Component {
 
   }
   createOption(labelText:string): Component {
-    const input = new Input(labelText);
+    // const input = new Input(labelText);
     const button = new Button(BTN_TEXT.DELETE as string, this);
-    this.append(input);
+    // this.append(input);
+    console.log(labelText);
     this.append(button);
     return this.option;
   }

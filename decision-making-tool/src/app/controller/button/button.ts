@@ -1,7 +1,11 @@
 import { Component } from "@view/component/component";
 import * as ButtonStyles from "./button.module.scss";
 import { Option } from "@view/main/option/option";
-// import RemoteControl from "@controller/remote-control/remote-control";
+import Router from "../../router/router";
+import RemoteControl from "@controller/remote-control/remote-control";
+import { App } from "@view/app";
+import Home from "@view/pages/home/home";
+
 type btnText = { [key: string]: string | { [key: string]: string } };
 export const BTN_TEXT: btnText = {
   DELETE: "DELETE",
@@ -16,18 +20,45 @@ export const BTN_TEXT: btnText = {
 };
 
 export default class Button extends Component {
-  constructor(text: string, parent: Component) {
-    super({ tag: "button", className: ButtonStyles.button });
-    const span = new Component({
-      tag: "span",
-      className: ButtonStyles["btn-text"],
+  router?;
+  constructor(text: string, parent: Component, router?: Router) {
+    super({
+      tag: "button",
     });
-    text.toLocaleLowerCase()  === 'delete'? this.toggleClass(ButtonStyles['btn-delete']): false
-    span.setText(text);
-    this.append(span);
+    this.router = router;
+    if (parent instanceof Home) {
+      this.toggleClass(ButtonStyles.button);
+      const span = new Component({
+        tag: "span",
+        className: ButtonStyles["btn-text"],
+      });
+      text.toLocaleLowerCase() === "delete"
+        ? this.toggleClass(ButtonStyles["btn-delete"])
+        : false;
+      span.setText(text);
+      this.append(span);
+    } else if (parent instanceof RemoteControl) {
+      this.toggleClass(ButtonStyles["btn-control"]);
+      this.createdBtnControl(text)
+    }
+
     const option = parent;
     this.switchText(text, option);
   }
+
+  createdBtnControl(url:string){
+    const object = new Component({tag:'object', className:'btn-svg'})
+    object.setAttributes('data', url)
+    object.setAttributes("type", "image/svg+xml");
+    this.append(object)
+
+
+  }
+
+
+
+
+
   onClickDestroy(parent: Component) {
     this.addListener("click", () => {
       parent.destroy();
@@ -36,10 +67,10 @@ export default class Button extends Component {
 
   addingOption(parent: Component) {
     this.addListener("click", () => {
-      const parentNode= parent.getChild()[0];
+      const parentNode = parent.getChild()[0];
       parent.getChild()[0].append(new Option(parentNode));
 
-      return
+      return;
     });
   }
   onClick() {}
@@ -56,9 +87,9 @@ export default class Button extends Component {
         // this.onClickDestroy(parent);
         break;
       case BTN_TEXT.CLEAR_LIST:
-        this.addListener('click', ()=>{
-          parent.getChild()[0].removeChildren()
-        })
+        this.addListener("click", () => {
+          parent.getChild()[0].removeChildren();
+        });
         break;
       case BTN_TEXT.SAVE:
         // this.onClickDestroy(parent);
@@ -67,15 +98,17 @@ export default class Button extends Component {
         // this.onClickDestroy(parent);
         break;
       case BTN_TEXT.START:
-        this.addListener('click',()=>{
-          const optionContainer = parent.getChild()[0].getChild()
-          const optionsArray = optionContainer.filter(opt => opt instanceof Option)
+        this.addListener("click", () => {
+          const optionContainer = parent.getChild()[0].getChild();
+          const optionsArray = optionContainer.filter(
+            (opt) => opt instanceof Option,
+          );
+
           optionsArray.length < 2
             ? alert("ДОбавь options") //to do!!!!! заменить на  popup
             : parent.removeChildren();
-
-          // parent.append(new RemoteControl())
-        })
+          this.router?.navigate(new App().routesCreated()[1]);
+        });
         break;
       default:
         break;

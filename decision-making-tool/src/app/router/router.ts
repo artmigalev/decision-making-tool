@@ -1,17 +1,28 @@
-import { Component } from "@view/component/component"
+import { Component } from "@view/component/component";
 
-export type URL = {name:string, callback: Component}
+export type URL = { name: string; callback: () => Component };
 
-export default class Router{
+export default class Router {
+  routes: URL[];
 
-  navigate(url:URL){
-    const {name, callback} =url
-    history.pushState('',name)
-    return callback
-
+  constructor(routes: URL[]) {
+    this.routes = routes;
+    // window.onpopstate = this.handlePopState.bind(this);
   }
-  parseUrl(){
 
+  navigate(url: URL) {
+    const { name, callback } = url;
+    history.pushState({}, "", name);
+    return callback();
+  }
+
+  handlePopState() {
+    const path = window.location.pathname;
+    console.log(path);
+    const route = this.routes.find((route) => route.name === path);
+    if (route) {
+      route.callback();
+    }
   }
 
 }

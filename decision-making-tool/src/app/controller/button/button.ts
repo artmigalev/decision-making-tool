@@ -6,6 +6,7 @@ import RemoteControl from "@controller/remote-control/remote-control";
 import { App } from "@view/app";
 import Home from "@view/pages/home/home";
 
+
 type btnText = { [key: string]: string | { [key: string]: string } };
 export const BTN_TEXT: btnText = {
   DELETE: "DELETE",
@@ -39,25 +40,19 @@ export default class Button extends Component {
       this.append(span);
     } else if (parent instanceof RemoteControl) {
       this.toggleClass(ButtonStyles["btn-control"]);
-      this.createdBtnControl(text)
+      this.createdBtnControl(text);
     }
 
     const option = parent;
     this.switchText(text, option);
   }
 
-  createdBtnControl(url:string){
-    const object = new Component({tag:'object', className:'btn-svg'})
-    object.setAttributes('data', url)
+  createdBtnControl(url: string) {
+    const object = new Component({ tag: "object", className: ButtonStyles['btn-svg'] });
+    object.setAttributes("data", url);
     object.setAttributes("type", "image/svg+xml");
-    this.append(object)
-
-
+    this.append(object);
   }
-
-
-
-
 
   onClickDestroy(parent: Component) {
     this.addListener("click", () => {

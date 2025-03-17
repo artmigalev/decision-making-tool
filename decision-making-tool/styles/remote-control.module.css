@@ -1,48 +1,41 @@
 /* From Uiverse.io by mRcOol7 */
 .card {
   --background: linear-gradient(to right, #74ebd5 0%, #acb6e5 100%);
-
   position: relative;
   z-index: 1;
-
   overflow: visible;
-
-  width: 390px;
-  height: 254px;
-  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  min-width: 250px;
+  padding: 15px;
   border-radius: 1rem;
-
   background: #74ebd5;
   background: var(--background);
 }
-
 .card .btns-container {
   display: flex;
   flex-direction: row;
-  gap: 1rem;
+  justify-content: space-between;
   align-items: center;
-
+  gap: 1rem;
   width: 100%;
 }
-
 .card .btns-container .container {
   display: flex;
   flex-flow: row nowrap;
-
   border-radius: 10px;
-
   background-color: #F3F3F3;
 }
 
 .card::before,
 .card::after {
   content: "";
-
   position: absolute;
   z-index: -1;
   top: 0;
   left: 0;
-
   width: 100%;
   height: 100%;
   border-radius: 1rem;
@@ -60,21 +53,16 @@
 
 .card-info {
   --color: #292b2c;
-
   position: relative;
   z-index: 2;
-
   overflow: visible;
   display: flex;
   align-items: center;
   justify-content: center;
-
   width: 100%;
   height: 100%;
   border-radius: 0.7rem;
-
   color: var(--color);
-
   background: var(--color);
 }
 

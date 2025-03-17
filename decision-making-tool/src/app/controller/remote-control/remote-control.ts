@@ -3,7 +3,6 @@ import * as RemoteControlStyles from "./remote-control.module.scss";
 import Button from "@controller/button/button";
 import Router from "@router/router";
 import { Input } from "@controller/input/input";
-
 export default class RemoteControl extends Component {
   router;
   constructor(router: Router) {
@@ -25,17 +24,19 @@ export default class RemoteControl extends Component {
 
     container.appendChildren([btnWeight,inputWeight])
 
-
     btnsContainer.appendChildren([btnBack,btnVolume,container]);
 
+    const btnPlay = new Button(this.getBtnsPath()[3],this,this.router)
+    btnPlay.setAttributes('style', 'width:100%')
     this.append(btnsContainer);
+    this.append(btnPlay)
   }
   getBtnsPath() {
     return [
       "/assets/svg/hand-point-left-solid.svg",
       "/assets/svg/volume-high-solid.svg",
       "/assets/svg/hourglass-regular.svg",
-      "/src/assets/svg/play-solid.svg",
+      "/assets/svg/play-solid.svg",
     ];
   }
 }

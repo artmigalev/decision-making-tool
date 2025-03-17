@@ -3,7 +3,9 @@ import { fileURLToPath } from "url";
 import HtmlWebpackPlugin from "html-webpack-plugin";
 import MiniCssExtractPlugin from "mini-css-extract-plugin";
 import { CleanWebpackPlugin } from "clean-webpack-plugin";
+import CopyWebpackPlugin from "copy-webpack-plugin";
 import path from "path";
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
@@ -47,18 +49,19 @@ export default {
           "sass-loader", // Загрузка CSS
         ],
       },
-      {
-        test: /\.svg$/,
-        use: [
-          {
-            loader: "file-loader",
-            options: {
-              name: "[name].[hash].[ext]",
-              outputPath: "assets/svg",
-            },
-          },
-        ],
-      },
+      // Обработка SVG
+      // {
+      //   test: /\.svg$/,
+      //   use: [
+      //     {
+      //       loader: "file-loader",
+      //       options: {
+      //         name: "[name].[hash].[ext]",
+      //         outputPath: "assets/svg",
+      //       },
+      //     },
+      //   ],
+      // },
     ],
   },
   output: {
@@ -73,6 +76,9 @@ export default {
     }),
     new MiniCssExtractPlugin({
       filename: "styles.css", // Имя выходного CSS-файла
+    }),
+    new CopyWebpackPlugin({
+      patterns: [{ from: "src/assets/svg", to: "assets/svg" }],
     }),
   ],
   devServer: {

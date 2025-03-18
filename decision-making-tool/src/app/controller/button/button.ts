@@ -38,12 +38,9 @@ export default class Button extends Component {
     if (parent instanceof Option) {
       this.toggleClass(ButtonStyles["btn-delete"]);
       this.toggleClass(ButtonStyles.button);
-
     } else if (parent instanceof Home) {
       this.toggleClass(ButtonStyles.button);
     } else if (parent instanceof RemoteControl) {
-      // this.toggleClass(ButtonStyles["btn-control"]);
-      // this.createdBtnControl(text);
     }
     const span = new Component({
       tag: "span",
@@ -52,13 +49,6 @@ export default class Button extends Component {
     span.setText(text);
     this.append(span);
   }
-
-  // createdBtnControl(url: string) {
-  //   const object = new Component({ tag: "object", className: ButtonStyles['btn-svg'] });
-  //   object.setAttributes("data", url);
-  //   object.setAttributes("type", "image/svg+xml");
-  //   this.append(object);
-  // }
 
   onClickDestroy(parent: Component) {
     this.addListener("click", () => {
@@ -96,7 +86,8 @@ export default class Button extends Component {
         // this.onClickDestroy(parent);
         break;
       case BTN_TEXT.LOAD:
-        // this.onClickDestroy(parent);
+
+       
         break;
       case BTN_TEXT.START:
         this.addListener("click", () => {

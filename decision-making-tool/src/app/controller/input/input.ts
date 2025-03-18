@@ -30,9 +30,17 @@ export class Input extends Component {
     this.setAttributes("placeholder", "Weight");
     return this
   }
+  createdInputFile(){
+    const options: {[key:string]:string} = {
+      type : 'file',
+      id: 'fileElem',
+      multiple:'',
+      accept:'image/*',
+      style:'display:none'
+    }
+    Object.keys(options).forEach(key => this.setAttributes(key,options[key]))
+    return this
+  }
 
-  // createdRemoteInput() {
-  //   this.toggleClass(InputStyles["input-remote-control"]);
-  //   this.setAttributes("placeholder", "Weight");
-  // }
+
 }

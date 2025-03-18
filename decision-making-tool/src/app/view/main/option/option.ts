@@ -2,21 +2,25 @@
 import { Component } from "@view/component/component";
 import * as OptionStyles from "./option.module.scss";
 import Button, { BTN_TEXT } from "@controller/button/button";
+import { Input } from "@controller/input/input";
 
 export class Option extends Component {
-  option: Component;
-  constructor(parent:Component) {
-    super({ tag: "div", className: OptionStyles.option });
+ constructor(parent:Component) {
+    super({ tag: "li", className: OptionStyles.option });
     const count = parent.getChild().length === 0 ? ++parent.getChild().length : parent.getChild().length
-    this.option = this.createOption(count.toString());
+    this.createOption(count.toString());
 
   }
   createOption(labelText:string): Component {
-    // const input = new Input(labelText);
-    const button = new Button(BTN_TEXT.DELETE as string, this);
-    // this.append(input);
-    console.log(labelText);
-    this.append(button);
-    return this.option;
+    const container = new Component({className:OptionStyles.container})
+    const label = new Component({tag:'span',className:OptionStyles.countOption})
+    label.setText(labelText)
+    const input = new Input(container);
+    const inputWeight =new Input().createdInputWeight()
+    container.appendChildren([label, input,inputWeight])
+    const button = new Button(BTN_TEXT.DELETE as string , this);
+
+    this.appendChildren([container,button]);
+    return this
   }
 }

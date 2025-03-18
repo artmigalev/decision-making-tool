@@ -13,7 +13,8 @@ export class App {
     this.header = new Header();
     const routes = this.routesCreated();
     this.router = new Router(routes);
-    this.main = new Main(this.router.navigate(routes[1]));
+    this.main = new Main(this.router.navigate(routes[0]));
+
 
     document.body.append(this.header.getNode()(), this.main.getNode()());
   }
@@ -24,5 +25,5 @@ export class App {
       { name: "/decision-tool", callback: () => new DecisionTools(this.router) },
     ];
   }
-
+  
 }

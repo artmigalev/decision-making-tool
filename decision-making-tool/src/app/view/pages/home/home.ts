@@ -5,6 +5,7 @@ import Button, { BTN_TEXT } from "@controller/button/button";
 import { Option } from "@view/main/option/option";
 
 export default class Home extends Component {
+
   constructor() {
     super({
       tag: "div",
@@ -15,6 +16,7 @@ export default class Home extends Component {
   }
   createdOptions() {
     const containerOption = new Component({
+      tag:'ul',
       className: HomeStyles["container-option"],
     });
 

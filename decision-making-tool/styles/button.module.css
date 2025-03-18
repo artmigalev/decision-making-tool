@@ -24,6 +24,10 @@
 
 .btn-delete {
   width: 20%;
+  text-align: center;
+}
+.btn-delete .btn-text {
+  padding: 10px 25px;
 }
 
 .button:active,
@@ -34,7 +38,7 @@
 .btn-text {
   width: 100%;
   height: 100%;
-  padding: 1.6em 2.4em;
+  padding: 3.5% 1.5%;
   border-radius: 6px;
   background-color: rgb(5, 6, 45);
   transition: 300ms;
@@ -58,11 +62,11 @@
   background: #e3edf7;
   transition: 0.5s;
 }
-.btn-control .btn-svg {
+.btn-control box-shadowbox-shadow .btn-svg {
   width: 40px;
   height: 40px;
 }
-.btn-control:hover {
+box-shadow .btn-control:hover {
   border: 1px solid rgba(0, 0, 0, 0.1);
   box-shadow: inset 4px 4px 6px -1px rgba(0, 0, 0, 0.2), inset -4px -4px 6px -1px rgba(255, 255, 255, 0.7), -0.5px -0.5px 0 rgb(255, 255, 255), 0.5px 0.5px 0 rgba(0, 0, 0, 0.15), 0 12px 10px -10px rgba(0, 0, 0, 0.05);
 }

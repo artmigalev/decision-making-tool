@@ -5,7 +5,7 @@ import Router from "../../router/router";
 import RemoteControl from "@controller/remote-control/remote-control";
 import { App } from "@view/app";
 import Home from "@view/pages/home/home";
-
+import Popup from "@controller/popup/popup";
 
 type btnText = { [key: string]: string | { [key: string]: string } };
 export const BTN_TEXT: btnText = {
@@ -27,32 +27,38 @@ export default class Button extends Component {
       tag: "button",
     });
     this.router = router;
-    if (parent instanceof Home) {
-      this.toggleClass(ButtonStyles.button);
-      const span = new Component({
-        tag: "span",
-        className: ButtonStyles["btn-text"],
-      });
-      text.toLocaleLowerCase() === "delete"
-        ? this.toggleClass(ButtonStyles["btn-delete"])
-        : false;
-      span.setText(text);
-      this.append(span);
-    } else if (parent instanceof RemoteControl) {
-      this.toggleClass(ButtonStyles["btn-control"]);
-      this.createdBtnControl(text);
-    }
+
+    this.createdBtn(parent, text);
 
     const option = parent;
     this.switchText(text, option);
   }
 
-  createdBtnControl(url: string) {
-    const object = new Component({ tag: "object", className: ButtonStyles['btn-svg'] });
-    object.setAttributes("data", url);
-    object.setAttributes("type", "image/svg+xml");
-    this.append(object);
+  createdBtn(parent: Component, text: string) {
+    if (parent instanceof Option) {
+      this.toggleClass(ButtonStyles["btn-delete"]);
+      this.toggleClass(ButtonStyles.button);
+
+    } else if (parent instanceof Home) {
+      this.toggleClass(ButtonStyles.button);
+    } else if (parent instanceof RemoteControl) {
+      // this.toggleClass(ButtonStyles["btn-control"]);
+      // this.createdBtnControl(text);
+    }
+    const span = new Component({
+      tag: "span",
+      className: ButtonStyles["btn-text"],
+    });
+    span.setText(text);
+    this.append(span);
   }
+
+  // createdBtnControl(url: string) {
+  //   const object = new Component({ tag: "object", className: ButtonStyles['btn-svg'] });
+  //   object.setAttributes("data", url);
+  //   object.setAttributes("type", "image/svg+xml");
+  //   this.append(object);
+  // }
 
   onClickDestroy(parent: Component) {
     this.addListener("click", () => {
@@ -98,11 +104,14 @@ export default class Button extends Component {
           const optionsArray = optionContainer.filter(
             (opt) => opt instanceof Option,
           );
-
-          optionsArray.length < 2
-            ? alert("ДОбавь options") //to do!!!!! заменить на  popup
-            : parent.removeChildren();
-          this.router?.navigate(new App().routesCreated()[1]);
+          console.log(parent);
+          if (optionsArray.length < 2) {
+            const modal = new Popup();
+            modal.open();
+          } else {
+            parent.removeChildren();
+            this.router?.navigate(new App().routesCreated()[1]);
+          }
         });
         break;
       default:

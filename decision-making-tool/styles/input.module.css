@@ -1,15 +1,27 @@
-.input-remote-control {
-  overflow: hidden;
-  padding-left: 0.8em;
-  border: 2px solid transparent;
-  border-left: none;
+.input {
+  width: 100%;
+  max-width: 190px;
+  padding: 10px 25px;
+  border: 2px solid #8707ff;
   border-radius: 10px;
-  background-color: #F3F3F3;
-  outline: none;
-  transition: all 0.5s;
+  color: white;
+  background: transparent;
 }
-.input-remote-control:hover, .input-remote-control:focus {
-  border: 2px solid #4A9DEC;
-  background-color: white;
-  box-shadow: 0 0 0 7px rgba(74, 157, 236, 0.2);
+
+.input:active {
+  box-shadow: 2px 2px 15px #8707ff inset;
+}
+
+.input-title {
+  width: 100%;
+}
+
+.input-weight {
+  max-width: max-content;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
 }
